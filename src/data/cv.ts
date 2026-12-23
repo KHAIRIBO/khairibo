@@ -83,6 +83,7 @@ export const cv = {
       type: "Product / Web app",
       description:
         "A real-time weather intelligence platform built around clarity, live data, and useful decisions.",
+      technologies: ["TypeScript"],
       image: "/photo/project-weather.jpg",
       href: "https://github.com/KHAIRIBO/Live-Weather-Intelligence",
     },
@@ -91,6 +92,7 @@ export const cv = {
       type: "Culture / Digital experience",
       description:
         "A digital home for Tunisian cuisine, recipes, stories, and the culture behind every dish.",
+      technologies: ["JavaScript"],
       image: "/photo/project-food.jpg",
       href: "https://github.com/KHAIRIBO/dbrtna",
     },
@@ -99,6 +101,7 @@ export const cv = {
       type: "Fintech / Dashboard",
       description:
         "A financial workspace that turns everyday transactions into a clear visual story.",
+      technologies: ["TypeScript"],
       image: "/photo/project-finance.jpg",
       href: "https://budget-analyse.vercel.app",
     },
