@@ -32,7 +32,6 @@ import {
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { GitHubIcon } from "@/components/BrandIcons";
-import InteractiveMascot from "@/components/InteractiveMascot";
 import { cv } from "@/data/cv";
 
 const navigation = [
@@ -119,7 +118,6 @@ export default function DigitalCV({ embedded = false }: { embedded?: boolean }) 
 
   return (
     <div className={`digital-cv${embedded ? " digital-cv-embedded" : ""}`}>
-      {!embedded && <InteractiveMascot />}
       {!embedded && (
         <motion.div
           className="cv-scroll-progress"

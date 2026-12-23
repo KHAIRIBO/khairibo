@@ -61,6 +61,24 @@ export const cv = {
       technologies: ["Java", "Node.js"],
     },
     {
+      title: "evday",
+      type: "Mobile app / AI workspace",
+      description:
+        "A personal workspace app that brings files, notes, document scanning, and an AI assistant together on your phone.",
+      technologies: ["React Native", "Expo", "Next.js", "PostgreSQL"],
+      image: "/photo/project-evday.jpg",
+      href: "https://evday-app.vercel.app",
+    },
+    {
+      title: "MARCHA",
+      type: "E-commerce / Marketplace",
+      description:
+        "A French and Arabic grocery marketplace for Greater Tunis, with an online store, QR wallet payments, and an admin back office.",
+      technologies: ["React", "Node.js", "Express", "Supabase"],
+      image: "/photo/project-marcha.jpg",
+      href: "https://marchea-black.vercel.app",
+    },
+    {
       title: "Live Weather Intelligence",
       type: "Product / Web app",
       description:
@@ -98,7 +116,7 @@ export const cv = {
     },
     {
       title: "Student elections",
-      detail: "Participation in UGET student elections.",
+      detail: "Participation in UGTE student elections.",
       kind: "Student engagement",
     },
     {

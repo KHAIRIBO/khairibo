@@ -19,7 +19,6 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { GitHubIcon, LinkedInIcon } from "@/components/BrandIcons";
 import { supabase } from "@/lib/supabase";
 import AdminLoginModal from "@/components/AdminLoginModal";
-import InteractiveMascot from "@/components/InteractiveMascot";
 import DigitalCV from "@/components/DigitalCV";
 
 const smoothEase = [0.16, 1, 0.3, 1] as const;
@@ -51,6 +50,24 @@ const springTap = {
 const projects = [
   {
     number: "01",
+    title: "evday",
+    type: "Mobile app / AI workspace",
+    description: "A personal workspace app that brings files, notes, document scanning, and an AI assistant together on your phone.",
+    image: "/photo/project-evday.jpg",
+    href: "https://evday-app.vercel.app",
+    accent: "from-transparent to-black/20",
+  },
+  {
+    number: "02",
+    title: "MARCHA",
+    type: "E-commerce / Marketplace",
+    description: "A French and Arabic grocery marketplace for Greater Tunis, with an online store, QR wallet payments, and an admin back office.",
+    image: "/photo/project-marcha.jpg",
+    href: "https://marchea-black.vercel.app",
+    accent: "from-transparent to-black/20",
+  },
+  {
+    number: "03",
     title: "Live Weather Intelligence",
     type: "Product / Web app",
     description: "A real-time weather intelligence platform built around clarity, live data, and useful decisions.",
@@ -59,7 +76,7 @@ const projects = [
     accent: "from-cyan-400/80 to-blue-900/80",
   },
   {
-    number: "02",
+    number: "04",
     title: "Dbrtna",
     type: "Culture / Digital experience",
     description: "A warm digital home for Tunisian cuisine, recipes, stories, and the culture behind every dish.",
@@ -68,7 +85,7 @@ const projects = [
     accent: "from-orange-400/80 to-red-950/80",
   },
   {
-    number: "03",
+    number: "05",
     title: "Budget Analysis",
     type: "Fintech / Dashboard",
     description: "A focused financial workspace that turns everyday transactions into a clear visual story.",
@@ -104,7 +121,6 @@ export default function ModernPortfolio() {
   const [isAdminModalOpen, setIsAdminModalOpen] = useState(false);
   const clickCountRef = useRef(0);
   const clickTimerRef = useRef<NodeJS.Timeout | null>(null);
-  const siteRef = useRef<HTMLDivElement>(null);
 
   const handleSecretTriggerClick = (e: React.MouseEvent) => {
     e.preventDefault();
@@ -175,21 +191,6 @@ export default function ModernPortfolio() {
     return () => observer.disconnect();
   }, []);
 
-  // Cursor glow tracking
-  useEffect(() => {
-    const site = siteRef.current;
-    if (!site) return;
-    const onMove = (e: MouseEvent) => {
-      const rect = site.getBoundingClientRect();
-      const x = ((e.clientX - rect.left) / rect.width) * 100;
-      const y = ((e.clientY - rect.top + window.scrollY) / site.scrollHeight) * 100;
-      site.style.setProperty("--mx", `${x}%`);
-      site.style.setProperty("--my", `${y}%`);
-    };
-    window.addEventListener("mousemove", onMove, { passive: true });
-    return () => window.removeEventListener("mousemove", onMove);
-  }, []);
-
   const handleContactSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     setContactStatus("sending");
@@ -230,8 +231,7 @@ export default function ModernPortfolio() {
   }, [fetchNews]);
 
   return (
-    <div className="modern-site" ref={siteRef}>
-      <InteractiveMascot />
+    <div className="modern-site">
       <motion.div className="modern-scroll-bar" style={{ scaleX }} />
       <AdminLoginModal isOpen={isAdminModalOpen} onClose={() => setIsAdminModalOpen(false)} />
       <header className={`modern-header${scrolled ? " scrolled" : ""}`}>
