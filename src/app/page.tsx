@@ -7,7 +7,7 @@ import { getPublishedProjects } from "@/lib/projects";
 const display = Anybody({ subsets: ["latin"], axes: ["wdth"], variable: "--font-display" });
 const body = Instrument_Sans({ subsets: ["latin"], variable: "--font-body" });
 
-export const viewport: Viewport = { themeColor: "#252122" };
+export const viewport: Viewport = { themeColor: "#0d1014" };
 
 // Visitors get the ready-made page at once and it refreshes in the background, so projects
 // added in the admin show up on the next visit. If the database is down, the last good page stays.

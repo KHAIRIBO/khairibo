@@ -1,26 +1,27 @@
 /* Portfolio page. Every colour lives in this one list; change it here only. */
 .kbo {
   /* Header, first screen, CV and footer */
-  --hero: #252122;
-  --on-hero: #fdf7f4;
-  --hero-muted: #cbbdb8;
-  --name: #f3bda8;
-  --name-shadow: #84503f;
-  --ring: #a57362;
+  --hero: #0d1014;
+  --on-hero: #f1f4f7;
+  --hero-muted: #9ba8b5;
+  --name: #f1f4f7;
+  --name-shadow: #3b6c97;
+  --ring: #3b6c97;
+  --cv-heading: #82b4de;
   /* Main button and contact section */
-  --accent: #f3bda8;
-  --on-accent: #252122;
+  --accent: #3b6c97;
+  --on-accent: #ffffff;
   /* Page */
-  --page: #ffffff;
-  --ink: #252122;
-  --muted: #685c59;
-  --tint: #f8f1ee;
+  --page: #12171d;
+  --ink: #eef2f6;
+  --muted: #9ba8b5;
+  --tint: #19212a;
   /* Project sections */
-  --evday: #ecdcd5;
-  --on-evday: #252122;
-  --marcha: #643a2e;
+  --evday: #2b3947;
+  --on-evday: #f1f4f7;
+  --marcha: #1d3850;
   --on-marcha: #ffffff;
-  --focus: #d36039;
+  --focus: #4f93cf;
 
   background: var(--page);
   color: var(--ink);
@@ -180,7 +181,7 @@
 .kbo-cv-intro p { color: var(--hero-muted); margin-block: 1.25rem 2rem; max-width: 24rem; }
 .kbo-cv-rows { display: grid; gap: 3.5rem; }
 .kbo-cv-rows section { display: grid; gap: 1.25rem 2rem; grid-template-columns: 10rem minmax(0, 1fr); }
-.kbo-cv-rows h3 { color: var(--cv-heading, var(--name)); }
+.kbo-cv-rows h3 { color: var(--cv-heading); }
 .kbo-cv-rows ul { display: grid; gap: 1.5rem 2rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .kbo-cv-rows strong, .kbo-cv-rows span { display: block; }
 .kbo-cv-rows strong { font-size: 1.1rem; line-height: 1.4; }
