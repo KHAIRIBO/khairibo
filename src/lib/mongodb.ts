@@ -40,11 +40,17 @@ export async function disconnectFromMongoDB() {
 }
 
 export async function getDb(): Promise<Db | null> {
+  const current = clientPromise;
   try {
-    const c = await clientPromise;
+    const c = await current;
     return c.db(dbName);
   } catch (err) {
     console.warn('MongoDB connection failed, using local fallback:', err);
+    // Connect again for the next request. Without this, one failed start lasts until a restart.
+    if (clientPromise === current) {
+      clientPromise = new MongoClient(uri).connect();
+      clientPromise.catch(() => {});
+    }
     return null;
   }
 }

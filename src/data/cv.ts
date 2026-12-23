@@ -79,6 +79,7 @@ export const cv = {
       href: "https://marchea-black.vercel.app",
     },
     {
+      id: "live-weather",
       title: "Live Weather Intelligence",
       type: "Product / Web app",
       description:
@@ -88,6 +89,7 @@ export const cv = {
       href: "https://github.com/KHAIRIBO/Live-Weather-Intelligence",
     },
     {
+      id: "dbrtna",
       title: "Dbrtna",
       type: "Culture / Digital experience",
       description:
@@ -97,6 +99,7 @@ export const cv = {
       href: "https://github.com/KHAIRIBO/dbrtna",
     },
     {
+      id: "budget-analysis",
       title: "Budget Analysis",
       type: "Fintech / Dashboard",
       description:

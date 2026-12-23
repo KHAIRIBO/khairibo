@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import {
+  AppWindow,
   FolderOpen,
   FileText,
   Upload,
@@ -304,6 +305,17 @@ export default function AdminDashboard() {
             <p className="text-xs text-slate-400 font-medium mb-4">Instant shortcuts for frequent tasks</p>
 
             <div className="space-y-2">
+              <Link
+                href="/admin/projects?action=new"
+                className="flex items-center justify-between p-3 rounded-xl bg-slate-50 dark:bg-slate-900/60 hover:bg-[#b8ff4d]/10 hover:border-[#b8ff4d]/30 border border-slate-100 dark:border-slate-800 transition-all group"
+              >
+                <div className="flex items-center gap-2.5">
+                  <AppWindow size={16} className="text-[#b8ff4d]" />
+                  <span className="text-xs font-bold">Add Project to Portfolio</span>
+                </div>
+                <ArrowUpRight size={14} className="text-slate-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+              </Link>
+
               <Link
                 href="/admin/files?action=upload"
                 className="flex items-center justify-between p-3 rounded-xl bg-slate-50 dark:bg-slate-900/60 hover:bg-[#b8ff4d]/10 hover:border-[#b8ff4d]/30 border border-slate-100 dark:border-slate-800 transition-all group"

@@ -33,7 +33,7 @@ export default function ContactForm() {
       <label>Your name<input name="name" required autoComplete="name" /></label>
       <label>Your email<input name="email" type="email" required autoComplete="email" /></label>
       <label>Your idea<textarea name="message" required rows={5} /></label>
-      <button type="submit" className="kbo-button kbo-button-cobalt" disabled={status === "sending"}>
+      <button type="submit" className="kbo-button kbo-button-contact" disabled={status === "sending"}>
         {status === "sending" ? "Sending message" : "Send message"}
       </button>
       <p role="status">

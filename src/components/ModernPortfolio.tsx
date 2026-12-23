@@ -4,6 +4,7 @@ import DigitalCV from "@/components/DigitalCV";
 import NewsFeed from "@/components/NewsFeed";
 import SiteHeader from "@/components/SiteHeader";
 import { cv } from "@/data/cv";
+import type { Project } from "@/lib/projects";
 import "./portfolio.css";
 
 const GITHUB = "https://github.com/KHAIRIBO";
@@ -17,12 +18,6 @@ const findProject = (title: string) => {
 const evday = findProject("evday");
 const marcha = findProject("MARCHA");
 
-const moreWork = [
-  { ...findProject("Live Weather Intelligence"), action: "View code" },
-  { ...findProject("Dbrtna"), action: "View code" },
-  { ...findProject("Budget Analysis"), action: "Open site" },
-];
-
 const services = [
   { title: "Websites", text: "Fast, responsive sites in Next.js and React that are easy to find on Google and easy to use." },
   { title: "Interfaces", text: "Clear layouts and small interactions, designed and built together so nothing gets lost in between." },
@@ -30,7 +25,7 @@ const services = [
   { title: "APIs and databases", text: "Back ends that handle accounts, files, and orders, plus the third-party services around them." },
 ];
 
-export default function ModernPortfolio() {
+export default function ModernPortfolio({ projects }: { projects: Project[] }) {
   return (
     <div className="kbo">
       <SiteHeader />
@@ -58,7 +53,7 @@ export default function ModernPortfolio() {
                 first screen to the database behind it.
               </p>
               <div className="kbo-actions">
-                <a href="#work" className="kbo-button kbo-button-yellow">See my work</a>
+                <a href="#work" className="kbo-button kbo-button-main">See my work</a>
                 <a href="#contact" className="kbo-button kbo-button-line">Contact me</a>
               </div>
             </div>
@@ -73,7 +68,7 @@ export default function ModernPortfolio() {
                 <p>{evday.description}</p>
                 <p className="kbo-tech">{evday.technologies.join(", ")}</p>
                 <div className="kbo-actions">
-                  <a href={evday.href} target="_blank" rel="noreferrer" className="kbo-button kbo-button-dark">Open evday</a>
+                  <a href={evday.href} target="_blank" rel="noreferrer" className="kbo-button kbo-button-evday">Open evday</a>
                   <a href={`${GITHUB}/evday-app`} target="_blank" rel="noreferrer" className="kbo-link">View code</a>
                 </div>
               </div>
@@ -98,7 +93,7 @@ export default function ModernPortfolio() {
                 <p>{marcha.description}</p>
                 <p className="kbo-tech">{marcha.technologies.join(", ")}</p>
                 <div className="kbo-actions">
-                  <a href={marcha.href} target="_blank" rel="noreferrer" className="kbo-button kbo-button-white">Open MARCHA</a>
+                  <a href={marcha.href} target="_blank" rel="noreferrer" className="kbo-button kbo-button-marcha">Open MARCHA</a>
                   <a href={`${GITHUB}/MARCH-A`} target="_blank" rel="noreferrer" className="kbo-link">View code</a>
                 </div>
               </div>
@@ -111,28 +106,37 @@ export default function ModernPortfolio() {
             </div>
           </section>
 
-          <section className="kbo-section" aria-labelledby="more-title">
-            <div className="kbo-wrap">
-              <div className="kbo-heading-row">
-                <h2 id="more-title">Oops, I built these too</h2>
-                <a href={`${GITHUB}?tab=repositories`} target="_blank" rel="noreferrer" className="kbo-link">All projects on GitHub</a>
-              </div>
-              <ul className="kbo-more">
-                {moreWork.map((project) => (
-                  <li key={project.title}>
-                    <a href={project.href} target="_blank" rel="noreferrer">
+          {projects.length > 0 && (
+            <section className="kbo-section" aria-labelledby="more-title">
+              <div className="kbo-wrap">
+                <div className="kbo-heading-row">
+                  <h2 id="more-title">Oops, I built these too</h2>
+                  <a href={`${GITHUB}?tab=repositories`} target="_blank" rel="noreferrer" className="kbo-link">All projects on GitHub</a>
+                </div>
+                <ul className="kbo-more">
+                  {projects.map((project) => (
+                    <li key={project.id}>
                       <div className="kbo-more-image">
-                        <Image src={project.image} alt="" fill sizes="(max-width: 700px) 100vw, 33vw" />
+                        {project.image ? (
+                          // Pictures added in the admin are already resized.
+                          <Image src={project.image} alt="" fill sizes="(max-width: 700px) 100vw, 33vw" unoptimized={project.image.startsWith("/api/")} />
+                        ) : (
+                          <div className="kbo-more-cover" aria-hidden="true">{project.title}</div>
+                        )}
                       </div>
                       <h3>{project.title}</h3>
                       <p>{project.description}</p>
-                      <span className="kbo-link">{project.action}</span>
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </section>
+                      {project.technologies.length > 0 && <p className="kbo-tech">{project.technologies.join(", ")}</p>}
+                      <div className="kbo-actions">
+                        {project.siteUrl && <a href={project.siteUrl} target="_blank" rel="noreferrer" className="kbo-link" aria-label={`Open site: ${project.title}`}>Open site</a>}
+                        {project.codeUrl && <a href={project.codeUrl} target="_blank" rel="noreferrer" className="kbo-link" aria-label={`View code: ${project.title}`}>View code</a>}
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </section>
+          )}
         </div>
 
         <section id="about" className="kbo-section kbo-about" aria-labelledby="about-title">

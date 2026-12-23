@@ -15,6 +15,7 @@ import {
   X,
   Mail,
   Bot,
+  AppWindow,
   Sun,
   Moon,
   Plus,
@@ -140,7 +141,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
             id: f.id,
             type: "file",
             title: f.name,
-            subtitle: `${f.type.toUpperCase()} â€¢ ${f.size}`,
+            subtitle: `${f.type.toUpperCase()} • ${f.size}`,
             href: `/admin/files?search=${encodeURIComponent(f.name)}`,
           });
         });
@@ -224,6 +225,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
 
   const navItems = [
     { name: "Dashboard", icon: LayoutDashboard, href: "/admin", badge: null },
+    { name: "Projects", icon: AppWindow, href: "/admin/projects", badge: null },
     { name: "Files", icon: FolderOpen, href: "/admin/files", badge: null },
     { name: "Notes", icon: FileText, href: "/admin/notes", badge: null },
     { name: "Workspace", icon: Briefcase, href: "/admin/workspace", badge: "Pro" },
@@ -570,7 +572,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
               <Search size={14} />
               <span className="hidden sm:inline">Search files, notes, folders...</span>
               <kbd className="hidden md:inline-flex px-1.5 py-0.5 text-[9px] bg-slate-200 dark:bg-slate-800 rounded font-mono text-slate-400">
-                âŒ˜K
+                ⌘K
               </kbd>
             </button>
           </div>
@@ -596,7 +598,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
             <div className="h-6 w-px bg-slate-200 dark:bg-slate-800 mx-1" />
 
             <Link href="/" target="_blank" className="text-xs font-bold text-[#b8ff4d] hover:underline hidden md:block">
-              View Website â†—
+              View Website ↗
             </Link>
 
             <div className="flex items-center gap-2 pl-1">

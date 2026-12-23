@@ -9,7 +9,7 @@ export default function DigitalCV() {
         <div className="kbo-cv-intro">
           <h2 id="cv-title">My CV</h2>
           <p>{cv.title}, open to joining a team. {cv.references}</p>
-          <a href="/Khairi_Bouzakher_CV.pdf" download className="kbo-button kbo-button-yellow">Download CV (PDF)</a>
+          <a href="/Khairi_Bouzakher_CV.pdf" download className="kbo-button kbo-button-main">Download CV (PDF)</a>
         </div>
 
         <div className="kbo-cv-rows">
