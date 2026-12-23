@@ -95,7 +95,7 @@
 }
 .kbo-badge img { object-fit: cover; object-position: 45% 20%; transform: scale(1.12); }
 .kbo-hero-foot { align-items: end; display: flex; flex-wrap: wrap; gap: 1.75rem 4rem; justify-content: space-between; }
-.kbo-hero-foot p { font-size: clamp(1.15rem, 1.7vw, 1.5rem); line-height: 1.45; max-width: 36rem; }
+.kbo-hero-foot p { font-size: clamp(1.15rem, 1.7vw, 1.5rem); line-height: 1.45; max-width: 36rem; text-wrap: balance; }
 @keyframes kbo-stick { from { opacity: 0; transform: rotate(-14deg) scale(1.45); } }
 
 /* Featured projects */
@@ -156,7 +156,7 @@
 
 /* Contact */
 .kbo-contact { background: var(--yellow); padding-block: clamp(4.5rem, 9vw, 8rem); }
-.kbo .kbo-contact h2 { font-size: clamp(2.3rem, 4.8vw, 4.4rem); }
+.kbo .kbo-contact h2 { font-size: clamp(2.3rem, 3.9vw, 3.6rem); }
 .kbo-contact h2 span { display: block; }
 .kbo-contact-links { display: grid; font-size: 1.2rem; font-weight: 700; gap: .6rem; justify-items: start; margin-top: 2.5rem; }
 .kbo-contact-links a, .kbo-form p a { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .25em; }
@@ -180,7 +180,7 @@
   .kbo-cv-intro { position: static; }
 }
 @media (max-width: 700px) {
-  .kbo-hero .kbo-wrap { justify-content: space-between; min-height: min(calc(100svh - 4.5rem), 44rem); }
+  .kbo-hero .kbo-wrap { min-height: 0; }
   .kbo-badge { border-width: 5px; box-shadow: 0 0 0 8px var(--navy), 0 0 0 12px var(--green); right: 3vw; top: 12px; width: 54vw; }
   .kbo-hero-stage { margin-top: 0; padding-top: 59vw; }
   .kbo-more, .kbo-news { grid-template-columns: minmax(0, 1fr); }
